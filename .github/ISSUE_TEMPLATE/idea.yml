@@ -1,0 +1,15 @@
+name: An idea
+description: A new document, check or project type
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What was missing in your last handover?
+      description: A real example helps more than a feature request.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would have helped?

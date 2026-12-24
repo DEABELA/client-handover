@@ -1,0 +1,13 @@
+{
+  "name": "nirodev",
+  "owner": { "name": "NiroDev", "url": "https://nirodev.org" },
+  "description": "Skills for people who build websites for clients.",
+  "plugins": [
+    {
+      "name": "client-handover",
+      "source": "./",
+      "description": "Checks a finished website and writes the handover for everyone who needs one.",
+      "category": "productivity"
+    }
+  ]
+}

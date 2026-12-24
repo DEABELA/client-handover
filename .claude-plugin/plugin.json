@@ -1,0 +1,10 @@
+{
+  "name": "client-handover",
+  "version": "1.0.0",
+  "description": "Checks a finished website and writes the handover: one short document per person, two how-to videos, an accounts list, a sign-off sheet and the email to send.",
+  "author": { "name": "NiroDev", "url": "https://nirodev.org" },
+  "homepage": "https://handoverhub.site",
+  "repository": "https://github.com/DEABELA/client-handover",
+  "license": "MIT",
+  "keywords": ["handover", "handoff", "documentation", "video", "freelance", "agency", "client", "website"]
+}

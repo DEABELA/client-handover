@@ -1,0 +1,8 @@
+{
+  "client_name": "Corner Oak Café",
+  "site_name": "corneroak.example",
+  "site_url": "https://corneroak.example",
+  "language": "en",
+  "brand": { "studio": "Juniper Studio", "primary": "#121813", "logo": "logo.png" },
+  "care_plan": { "text": "We keep the site updated, backed up and checked, and make two small changes a month.", "price": "$60 a month" }
+}

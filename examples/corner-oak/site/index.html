@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corner Oak Café</title>
+<style>
+:root{--k:#121813;--g:#F2F3EE;--p:#F2F3EE;--l:#D5DAD0;--s:#38BDF8}
+*{box-sizing:border-box}body{margin:0;font:18px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--k);background:#fff}
+h1,h2{margin:0;line-height:1.1}button,input{font:inherit}
+.home header{background:var(--k);color:#fff;padding:26px 60px 70px}.home nav{display:flex;gap:28px;align-items:center;margin-bottom:52px}.home nav b{font-size:24px;margin-right:auto}
+.home h1{font-size:58px;letter-spacing:-.02em;max-width:15ch}.home header p{font-size:21px;opacity:.85}
+.cols{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;padding:44px 60px}.cols h2{font-size:28px;margin-bottom:14px}
+dl{margin:0}dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--l);padding:11px 0}dd{margin:0;font-weight:600}
+.home footer{padding:24px 60px;background:var(--p)}
+.ed{display:grid;grid-template-columns:270px 1fr;min-height:100vh}.ed aside{background:var(--k);color:#fff;padding:26px 18px}.ed aside b{display:block;font-size:21px;margin:0 12px 26px}
+.ed aside a{display:block;color:#fff;text-decoration:none;padding:12px;border-radius:0;margin-bottom:4px}.ed aside a.on{background:var(--g);color:var(--k);font-weight:600;box-shadow:inset 5px 0 var(--s)}.ed aside a:hover:not(.on){background:#ffffff1c}
+.ed main{padding:42px 54px;background:var(--p);position:relative}.ed h1{font-size:34px;margin-bottom:24px}
+.f{display:grid;grid-template-columns:210px 330px;gap:14px;align-items:center;margin-bottom:14px}.f input{padding:11px 13px;border:1.5px solid #8A948B;border-radius:0;background:#fff}
+.b{background:var(--k);color:#fff;border:0;border-radius:0;padding:12px 26px;font-weight:600;cursor:pointer;margin-top:10px}.b.alt{background:#fff;color:var(--k);border:1.5px solid var(--k)}
+.ok{display:inline-block;margin-left:18px;color:#0E6B45;font-weight:600}.row{display:flex;justify-content:space-between;background:#fff;border:1px solid var(--l);border-radius:0;padding:11px 16px;margin-bottom:8px;max-width:560px}
+</style></head><body><div id="app"></div>
+<script>
+const D={hours:{'Monday to Friday':'7:00 AM to 7:00 PM','Saturday':'8:00 AM to 9:00 PM','Sunday':'9:00 AM to 5:00 PM'},menu:[['Latte','4.75'],['Cold brew','4.50'],['Avocado toast','9.00'],['Blueberry muffin','3.75']],info:{'Phone':'(503) 555-0142','Address':'214 Oak Street, Portland, Oregon'}};
+const load=()=>JSON.parse(localStorage.corneroak||JSON.stringify(D)),save=d=>localStorage.corneroak=JSON.stringify(d);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let note='',adding=false;
+function home(){const d=load();return `<div class="home"><header><nav><b>Corner Oak</b><span>Menu</span><span>Visit</span></nav><h1>Good coffee, right around the corner</h1><p>Fresh coffee and breakfast every day on Oak Street.</p></header>
+<section class="cols"><div><h2>Opening hours</h2><dl>${Object.entries(d.hours).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div><div><h2>Menu</h2><dl>${d.menu.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>$${esc(v)}</dd></div>`).join('')}</dl></div></section><footer>${esc(d.info.Phone)} &nbsp; ${esc(d.info.Address)}</footer></div>`}
+function admin(tab){const d=load();const a=(k,t)=>`<a href="#/admin/${k}" class="${tab===k?'on':''}">${t}</a>`;
+const fields=(o)=>Object.entries(o).map(([k,v])=>`<label class="f"><span>${k}</span><input name="${k}" value="${esc(v)}"></label>`).join('');
+let m=`<h1>Good morning, Emma</h1><p>Choose what you want to change.</p>`;
+if(tab==='hours')m=`<h1>Opening hours</h1><form data-f="hours">${fields(d.hours)}<button class="b">Save</button>${note}</form>`;
+if(tab==='contact')m=`<h1>Contact details</h1><form data-f="info">${fields(d.info)}<button class="b">Save</button>${note}</form>`;
+if(tab==='menu')m=`<h1>Menu</h1>${d.menu.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b>$${esc(v)}</b></div>`).join('')}${adding?`<form data-f="item" style="margin-top:22px"><label class="f"><span>Name</span><input name="Name"></label><label class="f"><span>Price in dollars</span><input name="Price"></label><button class="b">Publish</button></form>`:`<button class="b alt" data-add>Add item</button>${note}`}`;
+return `<div class="ed"><aside><b>Corner Oak editor</b>${a('hours','Opening hours')}${a('menu','Menu')}${a('contact','Contact details')}<a href="#/">View website</a></aside><main>${m}</main></div>`}
+function draw(){const p=location.hash.slice(2).split('/');document.getElementById('app').innerHTML=p[0]==='admin'?admin(p[1]):home()}
+addEventListener('hashchange',()=>{note='';adding=false;draw()});
+addEventListener('click',e=>{if(e.target.matches('[data-add]')){adding=true;note='';draw()}});
+addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=load(),v=Object.fromEntries(new FormData(f));if(f.dataset.f==='item'){d.menu.push([v.Name,v.Price]);adding=false;note='<span class="ok">Published</span>'}else{d[f.dataset.f]=v;note='<span class="ok">Saved</span>'}save(d);draw()});
+draw();
+</script></body></html>

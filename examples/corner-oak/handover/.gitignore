@@ -1,0 +1,5 @@
+send/
+private/
+videos/
+.uploaded.json
+.session.json

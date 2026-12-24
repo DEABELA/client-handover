@@ -2,11 +2,16 @@
 // Puts the client guide on a Client Handover Hub: one link that stays up to date. Creates it the first time, updates it after that.
 //
 //   node publish.mjs [handover] [--docs editor,support] [--live] [--merged] [--use 12 | --new | --same-client] [--videos-only] [--dry-run]
+//                    [--videos change-hours,add-dish] [--without fr]
 //
 // --docs  which documents to publish (default: editor). developer and access stay private.
 // --live  let the client open it. Without this a new hub is a draft, and a live hub stays live.
 //
 // --merged  the text that was changed on the website is now in handover/docs too, so it's fine to replace it
+//
+// When the account takes fewer videos or languages than there are here, it stops and asks. The user's choice is remembered:
+// --videos a,b   which videos go online. Tasks without theirs keep their written steps
+// --without fr   leave a language out online
 //
 // It stops and asks when it can't be sure which client this is. The answer is one of these:
 // --use 12       the client is already in the account, as guide 12
@@ -18,15 +23,51 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { englishName } from './words.mjs';
 import { howMany, api, checkSameClient, die, hubSettings, inLanguage, loadHandover, lookAlikes, parseArgs, readJson, slug } from './lib.mjs';
 
-const { flags, rest } = parseArgs(process.argv.slice(2), ['--docs', '--use']);
-const { dir, info, docs, languages, videos } = loadHandover(rest[0]);
+const { flags, rest } = parseArgs(process.argv.slice(2), ['--docs', '--use', '--videos', '--without']);
+const { dir, info, docs, languages: written, videos } = loadHandover(rest[0]);
+// What the user chose to put online, when the account doesn't take everything. All of it stays in handover/send.
+const choiceFile = path.join(dir, '.online.json');
+const choice = fs.existsSync(choiceFile) ? readJson(choiceFile) : {};
+const words = (s) => String(s).split(',').map((x) => x.trim()).filter(Boolean);
+if (flags.videos) choice.videos = words(flags.videos);
+if (flags.without) choice.without = words(flags.without);
+const base = (code) => code.split('-')[0];
+let settings, account, limits = {};
+if (!flags['dry-run']) {
+  settings = hubSettings();
+  try {
+    account = (await api(settings, 'GET', '/me')).account;
+    limits = account.limits || {}; // null, or nothing from an older hub: no limit
+  } catch (e) {
+    die(e.message);
+  }
+}
+const linked = path.join(dir, '.hub-id');
+if (!flags.new && !flags['dry-run'] && (flags.use || fs.existsSync(linked))) { // a guide with a client pass has more room than its account
+  const its = await api(settings, 'GET', `/hubs/${flags.use || fs.readFileSync(linked, 'utf8').trim()}`).catch(() => null);
+  if (its?.hub.limits) limits = its.hub.limits;
+  // What's online already may stay, also after a bigger plan has ended.
+  if (its && limits.languages) limits.languages = [...new Set([...limits.languages, ...[its.hub.language || 'en', ...Object.keys(its.hub.translations || {})].map(base)])];
+  if (its && limits.videos) limits.videos = Math.max(limits.videos, its.hub.videos.filter((v) => videos[v.key] && !videos[v.key].language).length);
+}
+const fits = (code) => !limits.languages || limits.languages.includes(base(code));
+if (!fits(info.language || 'en')) die(`This account takes guides in ${limits.languages.map(englishName).join(', ')}, and this one is in ${englishName(info.language)}. The documents and videos in handover/send are fine to send yourself. For every language online: ${settings.baseUrl}/billing.php`);
+const languages = written.filter((l) => fits(l.code) || !choice.without?.includes(l.code));
+const tooMany = languages.filter((l) => !fits(l.code)).map((l) => l.code);
+if (tooMany.length) {
+  die(`Nothing was uploaded. This account takes guides in ${limits.languages.map(englishName).join(', ')}, and this one is also in ${tooMany.map(englishName).join(' and ')}.
+Ask the user:
+- Leave ${tooMany.map(englishName).join(' and ')} out online, and send those files yourself: run this again with --without ${tooMany.join(',')}
+- Or get every language online: ${settings.baseUrl}/billing.php`);
+}
 const names = String(flags.docs || 'editor').split(',').map((s) => s.trim());
 const secret = names.filter((n) => ['developer', 'access'].includes(n));
 if (secret.length) die(`${secret.join(' and ')} should stay private. Send it directly to the person who needs it.`);
 const chosen = names.map((n) => docs.find((d) => d.name === n) || die(`There is no handover/docs/${n}.md`));
-// The same documents in the other languages (Pro). Sections go together by their place in the document.
+// The same documents in the other languages. Sections go together by their place in the document.
 const translated = languages.map(({ code, docs: list }) => ({ code, docs: chosen.map((d) => {
   const same = list.find((x) => x.name === d.name) || die(`There is no handover/docs/${code}/${d.name}.md. Write it, or take "${code}" out of "languages" in handover.json.`);
   if (same.sections.length !== d.sections.length) die(`handover/docs/${code}/${d.name}.md has ${same.sections.length} sections and ${d.name}.md has ${d.sections.length}. They need the same ones, in the same order.`);
@@ -36,8 +77,21 @@ const open = [...chosen, ...translated.flatMap((l) => l.docs)].filter((d) => /\[
 if (open.length && flags.live) die(`${open.join(' and ')} still has open questions. Answer them, or publish a draft without --live.`);
 
 const sections = chosen.flatMap((d) => d.sections);
-const list = [];
-const videoKey = (s) => (/^https?:/.test(s.video) ? slug(s.title) : videos[s.video] ? s.video : '');
+const list = []; // videos
+const anyKey = (s) => (/^https?:/.test(s.video) ? slug(s.title) : videos[s.video] ? s.video : '');
+const have = [...new Set(sections.map(anyKey).filter(Boolean))];
+const odd = (choice.videos || []).filter((k) => !have.includes(k));
+if (flags.videos && odd.length) die(`There's no video called ${odd.join(' or ')} here. There are: ${have.join(', ')}`);
+const online = limits.videos && have.length > limits.videos ? have.filter((k) => choice.videos?.includes(k)) : have; // with enough room, all of them go
+if (online.length > (limits.videos || Infinity) || (have.length && !online.length)) {
+  die(`Nothing was uploaded. This account takes ${howMany(limits.videos, 'video')} for each client, and this handover has ${have.length}: ${have.join(', ')}
+Ask the user:
+- Which ${limits.videos} should be online? Suggest the ones the client needs most. Run this again with --videos ${have.slice(0, limits.videos).join(',')}
+  The other tasks keep their written steps online, and all the videos are in handover/send to share another way.
+- Or get as many as they like online: ${settings.baseUrl}/billing.php`);
+}
+if (online.length < have.length) console.log(`  Online: ${online.join(', ')}. Not online: ${have.filter((k) => !online.includes(k)).join(', ')}`);
+const videoKey = (s) => { const key = anyKey(s); return online.includes(key) ? key : ''; };
 for (const s of sections) {
   const key = videoKey(s);
   if (!key || list.some((v) => v.key === key)) continue;
@@ -84,7 +138,7 @@ if (flags['dry-run']) {
 }
 
 const HEADING = 'the heading above ';
-const settings = hubSettings();
+if (flags.videos || flags.without) fs.writeFileSync(choiceFile, `${JSON.stringify(choice, null, 2)}\n`);
 const idFile = path.join(dir, '.hub-id');
 const sentFile = path.join(dir, '.uploaded.json');
 const baseFile = path.join(dir, '.on-hub.json');
@@ -139,8 +193,15 @@ Ask the user if it's the same client:
   }
 
   const files = list.filter((v) => !v.url);
-  const max = files.length ? (await api(settings, 'GET', '/me')).account.max_video_mb : 0;
+  const max = limits.video_mb || account.max_video_mb;
   const there = new Set(hub.videos.map((v) => v.key));
+  if (flags.videos) { // the ones that made room for others
+    for (const v of hub.videos.filter((x) => videos[x.key] && !list.some((y) => y.key === x.key))) {
+      await api(settings, 'DELETE', `/hubs/${id}/videos/${encodeURIComponent(v.key)}`);
+      delete sent[v.key];
+      console.log(`  ${v.key}: not online any more`);
+    }
+  }
   for (const v of files) {
     const data = fs.readFileSync(path.join(dir, 'videos', `${v.key}.mp4`));
     const mark = crypto.createHash('sha256').update(data).digest('hex');
@@ -166,7 +227,7 @@ Ask the user if it's the same client:
     fs.writeFileSync(baseFile, JSON.stringify(snapshot(hub), null, 2));
     console.log(`✓ Saved ${howMany(body.guide.length, 'section')}`);
   }
-  console.log(`\nClient link: ${hub.url}${hub.status === 'live' ? '' : '  (draft: only you can open it)'}\nEdit:        ${hub.edit_url}`);
+  console.log(`\nClient link: ${hub.url}${hub.status === 'live' ? '' : hub.status === 'paused' ? '  (paused: past the limit of the plan, so the client can\'t open it now)' : '  (draft: only you can open it)'}\nEdit:        ${hub.edit_url}`);
 } catch (e) {
   die(e.message);
 }

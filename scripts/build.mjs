@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks handover/docs/*.md and turns them into web pages: handover/send/ for the client, and handover/private/ for
-// the developer document and the accounts list. A second language (Pro) goes in a folder of its own: handover/send/es/.
+// the developer document and the accounts list. A second language goes in a folder of its own: handover/send/es/.
 //
 //   node build.mjs [handover]            check, then build
 //   node build.mjs --check               check only

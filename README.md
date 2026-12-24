@@ -2,9 +2,9 @@
 
 # Client Handover
 
-A free skill for **Claude Code** and **Codex** that writes the handover when you finish a client's website or app, and films two short how-to videos of the real site.
+An open source skill for **Claude Code** and **Codex** that makes the handover when you finish a client's website or app: documents, narrated how-to videos of the real site, and PDFs, in as many languages as your client needs.
 
-Say *"Make the client handover"*. It reads your project, looks at the live site, asks who the handover is for, and writes a short document for each person. For the two tasks your client will do most, it records a video too.
+Say *"Make the client handover"*. It reads your project, looks at the live site, asks who the handover is for, and writes a short document for each person. For the tasks your client will really do, it records a video too. Everything runs on your own computer, with no account and no limits.
 
 [![Tests](https://github.com/DEABELA/client-handover/actions/workflows/test.yml/badge.svg)](https://github.com/DEABELA/client-handover/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-121813)](LICENSE)
 
@@ -25,7 +25,7 @@ Set up Client Handover on this computer, then make the client handover for this 
 Run the commands yourself and explain things in plain words. Only step 2 is needed: if another step is blocked, tell me and carry on. If Node is missing, help me install it first.
 ```
 
-**By hand**, you need [Node](https://nodejs.org) 20.11 or newer. The documents need nothing else. For the videos, the skill asks before it adds a recorder (Playwright and ffmpeg) to your project.
+**By hand**, you need [Node](https://nodejs.org) 20.11 or newer. The documents need nothing else. For the videos and PDFs, the skill asks before it adds a recorder to your project (Playwright, ffmpeg and the voice).
 
 **Claude Code**, as a plugin:
 
@@ -62,13 +62,15 @@ Open the project you're delivering and say what you need:
 
 > Make a video that shows how to change the opening hours
 
+> The kitchen staff read Spanish. Make their guide and videos in Spanish too
+
 > Update the handover after today's changes
 
 It asks its questions in one message, then works on its own. Everything lands in a `handover/` folder in your project:
 
 | Where | What | Who sees it |
 |---|---|---|
-| `handover/send/` | Web pages with your logo and colors, with the videos in them. They also print to PDF | Your client |
+| `handover/send/` | Web pages and PDFs with your logo and colors, with the videos next to them | Your client |
 | `handover/private/` | The developer document and the accounts list | Only the people who need them |
 | `handover/message.txt` | The email to send with it | You, to send |
 | `handover/docs/` | The text, in Markdown. Edit it any time and build again | You |
@@ -89,13 +91,25 @@ You choose which ones. Most projects need two to four. See a finished example in
 
 <img src="docs/images/editor.png" alt="The editor's page for a café website, with numbered steps for changing the opening hours." width="640">
 
-## Two videos for each client
+## Videos of the real site
 
-It opens the site in a real browser, does the task with a pointer you can follow, and draws the captions on the picture. No screen recorder, no editing.
+It opens the site in a real browser, does the task with a pointer you can follow, and adds a voice and captions. No screen recorder, no editing, and as many videos as you like.
 
 <img src="docs/images/video.gif" alt="A recorded walkthrough of a café website: opening the hours page, typing new times, saving, and the new hours on the home page." width="640">
 
-Each one is a normal MP4 of 20 to 60 seconds. Recording one again after a change doesn't count as a new one. It really clicks Save, so use a test copy or a demo account.
+- **A normal MP4** of 20 to 60 seconds, with a picture of every step for the PDFs.
+- **The voice runs on your computer,** so a video costs nothing and nothing is sent anywhere. English is about 90 MB to download the first time, the other languages about 400 MB.
+- **One recording, every language.** It speaks 31. In any other language, such as Amharic, the captions are drawn on the picture.
+- **Private details can be blurred,** such as customer names and emails.
+
+It really clicks Save, so use a test copy or a demo account.
+
+| The voice | Made by | License |
+|---|---|---|
+| English | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
+| 30 other languages | [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) | OpenRAIL-M. It asks that people can tell the voice is computer-made, so the end card says so |
+
+The voices aren't part of this repository. They're downloaded from their makers the first time you use them.
 
 ## It checks the site before you deliver it
 
@@ -119,7 +133,7 @@ You can run it by itself, without an AI. It only opens pages. It never sends a f
 - **It keeps secrets out.** It lists the names in your settings files, never the values, and it stops if a password or key ends up in a document.
 - **It stays current.** Each section remembers which files it depends on. Say "update the handover" and only the sections your latest changes affect are rewritten.
 - **It uses few tokens.** A script summarizes the project first, and the instructions for each document load only when that document is needed.
-- **It works offline.** The scripts are plain Node files. Only the site check, installing the recorder and the optional client link use the internet.
+- **It works offline.** The scripts are plain Node files. Only the site check, installing the recorder, the first use of a voice and the optional client link use the internet.
 
 ## Which projects
 
@@ -127,14 +141,14 @@ Any website or web app. It recognizes Next.js, Nuxt, Astro, SvelteKit, Remix, Vi
 
 ## One link for your client (optional)
 
-With a free account at [Client Handover Hub](https://handoverhub.site), the skill can put the guide and its videos on a page your client can always come back to, with your logo on it. Free covers two clients. Ask for it, and your browser opens so you can sign up and press Allow. You never paste a key or password into the chat. After that the skill uploads a draft by itself, and *"put it live"* or *"update the handover"* is all you say. Without it, the skill never contacts our site.
+With a free account at [Client Handover Hub](https://handoverhub.site), the skill can put the guide and its videos on a page your client can always come back to, with your logo on it. Free covers five clients, with 5 videos each, in English, Spanish and Amharic. If you have more than that, it asks you which ones go online. Ask for it, and your browser opens so you can sign up and press Allow. You never paste a key or password into the chat. After that the skill uploads a draft by itself, and *"put it live"* or *"update the handover"* is all you say. Without it, the skill never contacts our site.
 
-**Client Handover Pro**, on the paid plans there, adds:
+**Client Handover Pro**, on the paid plan there, adds:
 
-- a video for every task, with a voice
-- the same guide and videos in several languages, with a language switch on the client's page
-- PDFs with a picture of every step
-- a new recording when the site changes
+- a full list of everything the project can do, so you choose what gets a video, written steps or both
+- finding and recording the videos again when the site changes
+- a monthly report for clients on a care plan
+- 50 clients online, with every video and every language
 
 ## Questions
 
@@ -142,9 +156,9 @@ With a free account at [Client Handover Hub](https://handoverhub.site), the skil
 
 **Can I change the wording or the look?** Yes. Edit `handover/docs/*.md`, set your logo and color in `handover/handover.json`, and run `node <skill>/scripts/build.mjs`. To change how it writes for every project, edit [`references/writing.md`](references/writing.md).
 
-**Can I remove "Made with Client Handover Hub"?** On the documents, yes. Put `"made_with": false` under `"brand"` in `handover.json`. The last seconds of the free videos keep it.
+**Can I remove "Made with Client Handover Hub"?** Yes. Put `"made_with": false` under `"brand"` in `handover.json`.
 
-**Other languages?** Yes. Tell it which language to write in, and the documents, captions and pages use it. One handover in several languages at once is part of Pro.
+**Other languages?** Yes. Tell it which ones, and the documents, videos, captions and pages use them. The page's own words are ready in nine languages. The Amharic ones still need a check by someone who speaks it, so a correction is very welcome.
 
 ## Help and ideas
 

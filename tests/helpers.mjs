@@ -17,9 +17,9 @@ export function project(files) {
 }
 
 /** Runs a script the way the skill does. Doesn't block, so a test server in this process can answer it. */
-export function run(script, args = [], cwd = process.cwd()) {
+export function run(script, args = [], cwd = process.cwd(), env = {}) {
   return new Promise((done) => {
-    const p = spawn(process.execPath, [path.join(scripts, script), ...args], { cwd });
+    const p = spawn(process.execPath, [path.join(scripts, script), ...args], { cwd, env: { ...process.env, ...env } });
     let out = '';
     p.stdout.on('data', (d) => { out += d; });
     p.stderr.on('data', (d) => { out += d; });

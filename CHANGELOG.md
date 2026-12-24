@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+Almost everything from Pro is open source now.
+
+- As many videos as you like. The limit of two is gone
+- A voice for the videos, in 31 languages. It runs on your own computer
+- One handover in several languages at once, from one recording
+- `pdf.mjs`: a PDF of every page, with a picture of each step
+- `"blur"` in a walkthrough hides private details
+- `record.mjs all --new`: records every video that isn't there yet
+- Amharic for the page's own words and the video cards
+- `publish.mjs` asks which videos and languages go online when the account doesn't take them all. A free account now covers five clients
+
 ## 1.0.0
 
 First public version.

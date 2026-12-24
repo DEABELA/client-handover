@@ -79,10 +79,6 @@ export function extraLanguages(info) {
   const list = [...new Set([].concat(info.languages || []).map((l) => String(l).trim().toLowerCase()))].filter((l) => l && l !== main);
   const odd = list.find((l) => !/^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(l));
   if (odd) die(`"${odd}" in handover.json isn't a language code. Use codes like "es", "fr" or "pt-br".`);
-  if (list.length && !fs.existsSync(path.join(import.meta.dirname, '..', 'start.mjs'))) {
-    die(`More than one language for a client is part of Client Handover Pro: ${HUB}/index.php#skills
-The free skill writes in one language, any language. Put it in "language" in handover.json and take "languages" out.`);
-  }
   return list;
 }
 /** A video's name in one of those languages. */

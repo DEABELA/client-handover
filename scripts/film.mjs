@@ -266,4 +266,4 @@ export async function film({ spec, root, info, versions, blur = [], pictures = f
   cleanUp();
 }
 
-const threeLetters = (code) => ({ en: 'eng', am: 'amh', es: 'spa', fr: 'fra', de: 'deu', it: 'ita', pt: 'por', nl: 'nld', pl: 'pol', ko: 'kor', ja: 'jpn', ar: 'ara', bg: 'bul', cs: 'ces', da: 'dan', el: 'ell', et: 'est', fi: 'fin', hi: 'hin', hr: 'hrv', hu: 'hun', id: 'ind', lt: 'lit', lv: 'lav', ro: 'ron', ru: 'rus', sk: 'slk', sl: 'slv', sv: 'swe', tr: 'tur', uk: 'ukr', vi: 'vie' }[String(code).toLowerCase().split('-')[0]] || 'und');
+const threeLetters = (code) => ({ en: 'eng', es: 'spa', fr: 'fra', de: 'deu', it: 'ita', pt: 'por', nl: 'nld', pl: 'pol', ko: 'kor', ja: 'jpn', ar: 'ara', bg: 'bul', cs: 'ces', da: 'dan', el: 'ell', et: 'est', fi: 'fin', hi: 'hin', hr: 'hrv', hu: 'hun', id: 'ind', lt: 'lit', lv: 'lav', ro: 'ron', ru: 'rus', sk: 'slk', sl: 'slv', sv: 'swe', tr: 'tur', uk: 'ukr', vi: 'vie' }[String(code).toLowerCase().split('-')[0]] || 'und');

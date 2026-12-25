@@ -41,19 +41,19 @@ test('pages speak the language of the handover and carry its video', async () =>
 });
 
 test('several languages at once: a folder for each, and links between them', async () => {
-  const dir = project({ 'handover/handover.json': info({ languages: ['es', 'am'] }), 'handover/docs/editor.md': doc('Site', 'Please don\'t change'),
-    'handover/docs/es/editor.md': doc('La web de tu café', 'No cambies esto', '<!-- keep: yes -->'), 'handover/docs/am/editor.md': doc('የካፌዎ ድረ ገጽ', 'እባክዎ እነዚህን አይቀይሩ', '<!-- keep: yes -->') });
+  const dir = project({ 'handover/handover.json': info({ languages: ['es', 'de'] }), 'handover/docs/editor.md': doc('Site', 'Please don\'t change'),
+    'handover/docs/es/editor.md': doc('La web de tu café', 'No cambies esto', '<!-- keep: yes -->'), 'handover/docs/de/editor.md': doc('Ihre Café-Website', 'Bitte nicht ändern', '<!-- keep: yes -->') });
   const { code, out } = await run('build.mjs', [], dir);
   assert.equal(code, 0, out);
   assert.match(fs.readFileSync(path.join(dir, 'handover/send/es/editor.html'), 'utf8'), /<html lang="es"[\s\S]*Español/);
-  assert.match(fs.readFileSync(path.join(dir, 'handover/send/am/editor.html'), 'utf8'), /<html lang="am"/);
+  assert.match(fs.readFileSync(path.join(dir, 'handover/send/de/editor.html'), 'utf8'), /<html lang="de"/);
   assert.match(fs.readFileSync(path.join(dir, 'handover/send/editor.html'), 'utf8'), /es\/editor\.html/);
 });
 
 test('more videos or languages than the account takes: asks, and uploads nothing', async () => {
   const keys = ['a', 'b', 'c'];
   const json = (body) => ({ type: 'application/json', body: JSON.stringify(body) });
-  const server = await serve({ '/api.php/me': json({ ok: true, account: { max_video_mb: 25, limits: { videos: 2, languages: ['en', 'es', 'am'], video_mb: 25 } } }) });
+  const server = await serve({ '/api.php/me': json({ ok: true, account: { max_video_mb: 25, limits: { videos: 2, languages: ['en', 'es'], video_mb: 25 } } }) });
   const files = { 'handover/docs/editor.md': `# Site\n\nHi.\n\n${keys.map((k) => `## Do ${k}\n<!-- video: ${k} -->\n1. Do it.\n`).join('\n')}`,
     'handover/videos/videos.json': JSON.stringify(Object.fromEntries(keys.map((k) => [k, { title: k }]))), ...Object.fromEntries(keys.map((k) => [`handover/videos/${k}.mp4`, k])) };
   const env = { HANDOFF_URL: server.url, HANDOFF_API_KEY: 'test' };

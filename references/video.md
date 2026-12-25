@@ -54,7 +54,7 @@ for each: `"voice": {"en": "am_michael", "es": "M1"}`.
   Japanese, Korean, Latvian, Lithuanian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Turkish, Ukrainian and
   Vietnamese. Women `F1` to `F5`, men `M1` to `M5`. The first one downloads about 400 MB, once for this computer, so say so when you ask.
   It's Supertonic 3, and its license asks that people can tell the voice is computer-made. The end card says that. Leave it there.
-- **Any other language, such as Amharic:** no voice. The captions are drawn on the picture instead.
+- **Any other language:** no voice. The captions are drawn on the picture instead.
 
 You can't hear it, so ask the user to listen to one video in each language before you record the rest.
 
@@ -71,7 +71,7 @@ One recording becomes a video in every language in `"languages"`. The steps stay
 `captions` has one for each step, in the same order, and `""` for a step without one. Button names stay the way the screen shows them. If the
 site has its own version in that language, the other video still shows the one you recorded.
 
-The cards and page texts know English, Spanish, Amharic, French, German, Italian, Portuguese, Dutch and Polish. For another language, translate them in
+The cards and page texts know English, Spanish, French, German, Italian, Portuguese, Dutch and Polish. For another language, translate them in
 `handover.json`: `"words": {"sv": {"by": "A short guide from", "done": "That's it.", "from": "Handover by", "made": "Made with", "voice": "The voice in this
 video is computer-generated.", "watch": "Watch the video", "pictures": "See the steps as pictures", "confirm": "To confirm", "title": "{name} handover",
 "about": "Everything you need to look after {site}.", "language": "Language"}}`.

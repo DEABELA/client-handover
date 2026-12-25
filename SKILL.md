@@ -124,7 +124,7 @@ ask for changes. Under 120 words, in the user's voice.
 ## 6. Put it online
 
 This is optional: everything above works without an account. With one, the client gets a single link for the documents and videos, which opens in
-their language. A free account covers five clients, with 5 videos each, in English, Spanish and Amharic.
+their language. A free account covers five clients, with 5 videos each, in English and Spanish.
 
 If this computer is connected to the user's account, upload a draft without asking. Only the user can open it until it goes live.
 `~/.client-handover/account.json` exists when it's connected. Never print what's in it.

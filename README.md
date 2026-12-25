@@ -99,7 +99,7 @@ It opens the site in a real browser, does the task with a pointer you can follow
 
 - **A normal MP4** of 20 to 60 seconds, with a picture of every step for the PDFs.
 - **The voice runs on your computer,** so a video costs nothing and nothing is sent anywhere. English is about 90 MB to download the first time, the other languages about 400 MB.
-- **One recording, every language.** It speaks 31. In any other language, such as Amharic, the captions are drawn on the picture.
+- **One recording, every language.** It speaks 31. In any other language, the captions are drawn on the picture.
 - **Private details can be blurred,** such as customer names and emails.
 
 It really clicks Save, so use a test copy or a demo account.
@@ -141,7 +141,7 @@ Any website or web app. It recognizes Next.js, Nuxt, Astro, SvelteKit, Remix, Vi
 
 ## One link for your client (optional)
 
-With a free account at [Client Handover Hub](https://handoverhub.site), the skill can put the guide and its videos on a page your client can always come back to, with your logo on it. Free covers five clients, with 5 videos each, in English, Spanish and Amharic. If you have more than that, it asks you which ones go online. Ask for it, and your browser opens so you can sign up and press Allow. You never paste a key or password into the chat. After that the skill uploads a draft by itself, and *"put it live"* or *"update the handover"* is all you say. Without it, the skill never contacts our site.
+With a free account at [Client Handover Hub](https://handoverhub.site), the skill can put the guide and its videos on a page your client can always come back to, with your logo on it. Free covers five clients, with 5 videos each, in English and Spanish. If you have more than that, it asks you which ones go online. Ask for it, and your browser opens so you can sign up and press Allow. You never paste a key or password into the chat. After that the skill uploads a draft by itself, and *"put it live"* or *"update the handover"* is all you say. Without it, the skill never contacts our site.
 
 **Client Handover Pro**, on the paid plan there, adds:
 
@@ -158,7 +158,7 @@ With a free account at [Client Handover Hub](https://handoverhub.site), the skil
 
 **Can I remove "Made with Client Handover Hub"?** Yes. Put `"made_with": false` under `"brand"` in `handover.json`.
 
-**Other languages?** Yes. Tell it which ones, and the documents, videos, captions and pages use them. The page's own words are ready in nine languages. The Amharic ones still need a check by someone who speaks it, so a correction is very welcome.
+**Other languages?** Yes. Tell it which ones, and the documents, videos, captions and pages use them. The page's own words are ready in eight languages.
 
 ## Help and ideas
 

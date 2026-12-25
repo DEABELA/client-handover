@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Amharic is out for now, because there's no open voice for it yet that sounds as good as the others
+- A free account takes guides in English and Spanish
+
 ## 1.1.0
 
 Almost everything from Pro is open source now.

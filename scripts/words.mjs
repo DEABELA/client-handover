@@ -16,9 +16,6 @@ const WORDS = {
     pictures: 'Ver os passos em imagens', confirm: 'A confirmar', title: 'Guia de {name}', about: 'Tudo o que você precisa para cuidar de {site}.', language: 'Idioma' },
   nl: { by: 'Een korte uitleg van', done: 'Dat was het.', from: 'Opgeleverd door', made: 'Gemaakt met', voice: 'De stem in deze video is door een computer gemaakt.', watch: 'Bekijk de video',
     pictures: 'Bekijk de stappen als foto’s', confirm: 'Nog te bevestigen', title: 'Handleiding voor {name}', about: 'Alles wat u nodig hebt om {site} bij te houden.', language: 'Taal' },
-  // Written by a computer. A correction from someone who speaks Amharic is very welcome.
-  am: { by: 'አጭር መመሪያ ከ', done: 'ይኸው ነው።', from: 'ያስረከበው', made: 'የተሠራው በ', voice: 'በዚህ ቪዲዮ ውስጥ ያለው ድምፅ በኮምፒውተር የተሠራ ነው።', watch: 'ቪዲዮውን ይመልከቱ',
-    pictures: 'ደረጃዎቹን በሥዕል ይመልከቱ', confirm: 'ገና የሚረጋገጥ', title: 'የ{name} መመሪያ', about: '{site}ን ለመንከባከብ የሚያስፈልግዎ ሁሉ።', language: 'ቋንቋ' },
   pl: { by: 'Krótki poradnik od', done: 'To wszystko.', from: 'Przekazane przez', made: 'Zrobione z', voice: 'Głos w tym filmie jest wygenerowany komputerowo.', watch: 'Obejrzyj film',
     pictures: 'Zobacz kroki na zdjęciach', confirm: 'Do potwierdzenia', title: 'Poradnik: {name}', about: 'Wszystko, czego potrzebujesz, by zadbać o {site}.', language: 'Język' },
 };

@@ -1,6 +1,6 @@
 {
   "name": "client-handover",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Checks a finished website and writes the handover: one short document per person, narrated how-to videos, PDFs, an accounts list, a sign-off sheet and the email to send.",
   "author": { "name": "NiroDev", "url": "https://nirodev.org" },
   "homepage": "https://handoverhub.site",
